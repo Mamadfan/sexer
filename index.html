@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TRON Vault Bot</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/tronweb@6.0.4/dist/TronWeb.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="wallet-panel glass">
+        <div class="panel-header">
+          <h1>TRON Vault</h1>
+          <button id="createWalletBtn" class="primary">+ ساخت ولت</button>
+        </div>
+        <p class="muted">مدیریت کامل چندین ولت ترون با بازیابی، ارسال، دریافت و گزارش لحظه‌ای.</p>
+        <ul id="walletList" class="wallet-list"></ul>
+      </aside>
+
+      <main class="main-panel">
+        <section class="stats-grid">
+          <div class="card glass"><span>موجودی TRX</span><strong id="trxBalance">-</strong></div>
+          <div class="card glass"><span>موجودی USD</span><strong id="usdBalance">-</strong></div>
+          <div class="card glass"><span>قیمت TRX</span><strong id="trxPrice">-</strong></div>
+          <div class="card glass"><span>آدرس ولت</span><strong id="walletAddress" class="mono">-</strong></div>
+        </section>
+
+        <section class="actions-grid">
+          <div class="glass block">
+            <h2>ارسال TRX</h2>
+            <form id="sendForm">
+              <label>آدرس مقصد</label>
+              <input id="toAddress" required placeholder="T..." />
+              <label>مقدار (TRX)</label>
+              <input id="amount" type="number" min="0.000001" step="0.000001" required />
+              <button class="primary" type="submit">ارسال تراکنش</button>
+            </form>
+            <p class="hint">هزینه شبکه از خروجی تراکنش خوانده می‌شود و ثبت خواهد شد.</p>
+          </div>
+
+          <div class="glass block">
+            <h2>دریافت TRX</h2>
+            <p>این آدرس را برای واریز بدهید:</p>
+            <code id="receiveAddress" class="mono">-</code>
+            <button id="copyAddress" class="secondary">کپی آدرس</button>
+            <h3>عبارت بازیابی ولت</h3>
+            <p id="mnemonic" class="mnemonic">-</p>
+          </div>
+        </section>
+
+        <section class="glass block">
+          <div class="section-head">
+            <h2>تراکنش‌ها</h2>
+            <button id="refreshTx" class="secondary">بروزرسانی</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>نوع</th><th>مقدار TRX</th><th>معادل USD</th><th>کارمزد</th><th>مقصد/مبدا</th><th>زمان</th><th>لینک</th>
+                </tr>
+              </thead>
+              <tbody id="txBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="glass block">
+          <h2>اعلان‌ها</h2>
+          <ul id="notifications" class="notification-list"></ul>
+        </section>
+      </main>
+    </div>
+
+    <template id="walletItemTemplate">
+      <li class="wallet-item">
+        <button class="wallet-select"></button>
+        <div class="wallet-tools">
+          <button class="rename secondary">تغییر نام</button>
+          <button class="danger delete">حذف</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>

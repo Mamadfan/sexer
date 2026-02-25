@@ -1,0 +1,19 @@
+{
+  "name": "tron-wallet-web-bot",
+  "version": "1.0.0",
+  "description": "Advanced Tron wallet manager web app",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node --check server.js"
+  },
+  "dependencies": {
+    "bip39": "^3.1.0",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "node-fetch": "^2.7.0",
+    "tronweb": "^6.0.4"
+  }
+}
